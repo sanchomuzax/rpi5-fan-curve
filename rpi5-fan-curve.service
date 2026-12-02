@@ -1,0 +1,16 @@
+[Unit]
+Description=RPi5 fokozatos ventilatorvezerles (folyamatos gorbe a 4 fix fokozat helyett)
+Documentation=file:///home/sancho/Documents/rpi5-fan-curve/README.md
+After=sysinit.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/lib/rpi5-fan-curve/fan_curve.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
