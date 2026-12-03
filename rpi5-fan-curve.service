@@ -1,6 +1,6 @@
 [Unit]
 Description=RPi5 fokozatos ventilatorvezerles (folyamatos gorbe a 4 fix fokozat helyett)
-Documentation=file:///home/sancho/Documents/rpi5-fan-curve/README.md
+Documentation=https://github.com/sanchomuzax/rpi5-fan-curve
 After=sysinit.target
 
 [Service]

@@ -1,6 +1,6 @@
 # rpi5-fan-curve
 
-Verzió: 0.1.0
+Verzió: 0.1.1
 
 Fokozatos ventilátorvezérlés a Raspberry Pi 5 aktív hűtőjéhez. A kernel csak 4 fix
 fokozatot ismer (0/75/125/175/250 PWM), ezért rövid terheléscsúcsoknál a ventilátor
@@ -26,10 +26,24 @@ elmenti (`/run/rpi5-fan-curve/original-trips`), és leálláskor, vagy egy félb
 futás utáni következő induláskor visszaállítja. Ha a visszaadás bármely lépése
 hibázik, a ventilátor teljes sebességre áll.
 
-## Telepítés és tesztek
+## Telepítés
+
+Kell hozzá: Raspberry Pi 5 a hivatalos aktív hűtővel, Python 3.10 vagy újabb, `sudo` jog.
+A mappa bárhová letölthető, a telepítő a saját helyéről dolgozik.
 
 ```bash
+git clone https://github.com/sanchomuzax/rpi5-fan-curve.git
+cd rpi5-fan-curve
 ./install.sh
+```
+
+A telepítő a vezérlőt a `/usr/local/lib/rpi5-fan-curve/` alá, a szolgáltatást az
+`/etc/systemd/system/` alá másolja, engedélyezi (újraindítás után is elindul), és el is indítja.
+Frissítés: `git pull`, majd újra `./install.sh`.
+
+## Tesztek
+
+```bash
 timeout 60 python3 -m unittest discover -s tests -q
 ```
 

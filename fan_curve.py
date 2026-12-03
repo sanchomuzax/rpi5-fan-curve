@@ -29,7 +29,7 @@ STATE_FILE = Path("/run/rpi5-fan-curve/original-trips")
 TRIP_INDEXES = (1, 2, 3, 4)  # trip_point_0 is the critical (shutdown) trip
 DEFAULT_LEVELS = (0, 75, 125, 175, 250)
 PWM_MAX = 255
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 @dataclass(frozen=True)
